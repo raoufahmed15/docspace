@@ -60,4 +60,4 @@ Maximum file size: 1 MB. HTML and executable content are never interpreted as ed
 
 ## Deployment
 
-Deploy to Vercel and configure all environment variables. Apply the Supabase migration and configure Auth redirect URLs before testing protected routes.
+In Vercel, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` under Project Settings → Environment Variables for the deployment environments, then redeploy. Apply the Supabase migrations and allow `https://<your-domain>/auth/callback` in Supabase Auth redirect URLs before testing protected routes. Do not add a service-role key to the frontend.

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { canEdit, canManage } from "../src/features/documents/authorization";
 import { SaveQueue } from "../src/features/documents/saveQueue";
 import { validateImportFile, parseImportedText } from "../src/features/file-import/parser";
+import { isSupabaseConfigured } from "../src/lib/supabase/config";
 
 describe("document authorization", () => {
   it("allows owners and editors to edit but not viewers", () => {
@@ -14,6 +15,32 @@ describe("document authorization", () => {
     expect(canManage("owner")).toBe(true);
     expect(canManage("editor")).toBe(false);
     expect(canManage("viewer")).toBe(false);
+  });
+});
+
+describe("Supabase configuration", () => {
+  it("requires a project URL and publishable key instead of placeholders", () => {
+    const originalUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const originalKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+    try {
+      delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+      delete process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+      expect(isSupabaseConfigured()).toBe(false);
+
+      process.env.NEXT_PUBLIC_SUPABASE_URL = "https://your-project.supabase.co";
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "your-publishable-key";
+      expect(isSupabaseConfigured()).toBe(false);
+
+      process.env.NEXT_PUBLIC_SUPABASE_URL = "https://project.supabase.co";
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "test-publishable-key";
+      expect(isSupabaseConfigured()).toBe(true);
+    } finally {
+      if (originalUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+      else process.env.NEXT_PUBLIC_SUPABASE_URL = originalUrl;
+      if (originalKey === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+      else process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = originalKey;
+    }
   });
 });
 
