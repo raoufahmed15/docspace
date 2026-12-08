@@ -6,7 +6,7 @@ DocSpace
 
 ## Live deployment
 
-Not provided; the application is configured for local Supabase use, but has not been deployed publicly.
+https://docspace-five.vercel.app/ (the deployment responds, but Supabase environment variables must be configured before authentication and data features work).
 
 ## Source repository
 
@@ -52,5 +52,6 @@ Not recorded yet. A public video URL is required before final submission.
 
 ## Known limitations
 
-- Public deployment, public source repository, Google Drive folder, demo accounts, and walkthrough video are not yet provided.
+- Add the Supabase URL and publishable key to the Vercel project before testing authentication and data features.
+- Google Drive folder, demo accounts, and walkthrough video are not yet provided.
 - DOCX, comments, version history, and real-time editing are not implemented.
