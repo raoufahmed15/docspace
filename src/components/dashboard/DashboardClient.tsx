@@ -56,7 +56,7 @@ export default function DashboardClient({ owned, shared, loadError }: Props) {
         <div className="mb-8 flex items-center gap-2 px-2 text-lg font-bold"><div className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-white"><FileText size={18}/></div>DocSpace</div>
         <nav className="space-y-1 text-sm font-medium">
           <button onClick={()=>router.push("/dashboard")} className="flex h-10 w-full items-center gap-3 rounded-lg bg-indigo-50 px-3 text-indigo-700"><LayoutDashboard size={17}/>Dashboard</button>
-          <button onClick={()=>setQuery("")} className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-zinc-600 hover:bg-zinc-50"><FolderOpen size={17}/>My Documents</button>
+          <a href="#my-documents" onClick={()=>setQuery("")} className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-zinc-600 hover:bg-zinc-50"><FolderOpen size={17}/>My Documents</a>
           <button onClick={()=>router.push("/shared")} className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-zinc-600 hover:bg-zinc-50"><Users size={17}/>Shared with Me</button>
         </nav>
         <button onClick={logout} className="mt-8 flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-zinc-600 hover:bg-zinc-50"><LogOut size={17}/>Sign out</button>
@@ -76,7 +76,7 @@ export default function DashboardClient({ owned, shared, loadError }: Props) {
         {loadError ? (
           <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{loadError}</div>
         ) : <>
-          <h2 className="mb-3 text-sm font-bold text-zinc-700">My Documents</h2>
+          <h2 id="my-documents" className="mb-3 scroll-mt-6 text-sm font-bold text-zinc-700">My Documents</h2>
           {filteredOwned.length ? <div className="mb-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredOwned.map((doc)=><DocumentCard key={doc.id} doc={doc} owned onOpen={()=>router.push(`/documents/${doc.id}`)}/>)}</div> : <EmptyState title="No documents yet" description="Create a document or import a TXT or Markdown file." action={createDocument}/>}
 
           <h2 className="mb-3 text-sm font-bold text-zinc-700">Shared with Me</h2>
