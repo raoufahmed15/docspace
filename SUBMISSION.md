@@ -6,7 +6,7 @@ DocSpace
 
 ## Live deployment
 
-https://docspace-five.vercel.app/ (Vercel environment variables are configured; the login page responds successfully).
+https://docspace-five.vercel.app/ (Vercel environment variables are configured; login, document workflows, and sharing were tested).
 
 ## Source repository
 
@@ -38,11 +38,11 @@ https://github.com/raoufahmed15/docspace
 
 ## Walkthrough video
 
-Not recorded yet. A public video URL is required before final submission.
+Not recorded, as intentionally requested by the candidate. The assessment asks for a public video URL.
 
 ## Test instructions
 
-1. Configure Supabase and apply the migration.
+1. Configure Supabase and apply migrations `202612080001_initial.sql`, `202612080002_share_recipient_lookup.sql`, and `202612080003_shared_profile_visibility.sql` in order.
 2. Create two test accounts.
 3. Run `npm run dev`.
 4. Create and edit a document.
@@ -52,6 +52,7 @@ Not recorded yet. A public video URL is required before final submission.
 
 ## Known limitations
 
-- Applied `202612080003_shared_profile_visibility.sql` to production and verified shared-owner names and sharing flows with two accounts.
-- Google Drive folder, demo accounts, and walkthrough video are not yet provided.
+- Applied `202612080003_shared_profile_visibility.sql` to production and verified shared-owner names and editor/viewer sharing with two accounts.
+- A Google Drive folder link and reviewer login instructions are not included yet; don't commit account passwords to the repository.
+- Walkthrough video omitted as requested, though it is required by the assessment.
 - DOCX, comments, version history, and real-time editing are not implemented.
