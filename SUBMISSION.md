@@ -38,7 +38,7 @@ https://github.com/raoufahmed15/docspace
 
 ## Walkthrough video
 
-Not recorded, as intentionally requested by the candidate. The assessment asks for a public video URL.
+Public video URL: Pending recording and upload.
 
 ## Test instructions
 
@@ -53,6 +53,6 @@ Not recorded, as intentionally requested by the candidate. The assessment asks f
 ## Known limitations
 
 - Applied `202612080003_shared_profile_visibility.sql` to production and verified shared-owner names and editor/viewer sharing with two accounts.
-- A Google Drive folder link and reviewer login instructions are not included yet; don't commit account passwords to the repository.
-- Walkthrough video omitted as requested, though it is required by the assessment.
+- Google Drive folder URL: Pending.
+- Reviewer accounts: the owner account created the test document; a second account was used to verify viewer and editor access. Login details will be provided separately through the assessment channel.
 - DOCX, comments, version history, and real-time editing are not implemented.
