@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FileText, FolderOpen, LayoutDashboard, LogOut, Plus, Search, Upload, Users } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
@@ -19,6 +19,14 @@ export default function DashboardClient({ owned, shared, loadError }: Props) {
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showingOwned, setShowingOwned] = useState(false);
+
+  useEffect(() => {
+    const syncSection = () => setShowingOwned(window.location.hash === "#my-documents");
+    syncSection();
+    window.addEventListener("hashchange", syncSection);
+    return () => window.removeEventListener("hashchange", syncSection);
+  }, []);
 
   async function createDocument() {
     setLoading(true);
@@ -55,8 +63,8 @@ export default function DashboardClient({ owned, shared, loadError }: Props) {
       <aside className="border-r border-zinc-200 bg-white px-4 py-5 md:min-h-screen">
         <div className="mb-8 flex items-center gap-2 px-2 text-lg font-bold"><div className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-white"><FileText size={18}/></div>DocSpace</div>
         <nav className="space-y-1 text-sm font-medium">
-          <button onClick={()=>router.push("/dashboard")} className="flex h-10 w-full items-center gap-3 rounded-lg bg-indigo-50 px-3 text-indigo-700"><LayoutDashboard size={17}/>Dashboard</button>
-          <a href="#my-documents" onClick={()=>setQuery("")} className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-zinc-600 hover:bg-zinc-50"><FolderOpen size={17}/>My Documents</a>
+          <button onClick={()=>{setShowingOwned(false);window.history.replaceState(null,"","/dashboard");}} className={`flex h-10 w-full items-center gap-3 rounded-lg px-3 ${showingOwned?"text-zinc-600 hover:bg-zinc-50":"bg-indigo-50 text-indigo-700"}`}><LayoutDashboard size={17}/>Dashboard</button>
+          <a href="#my-documents" aria-current={showingOwned ? "location" : undefined} onClick={()=>{setQuery("");setShowingOwned(true);}} className={`flex h-10 w-full items-center gap-3 rounded-lg px-3 ${showingOwned?"bg-indigo-50 text-indigo-700":"text-zinc-600 hover:bg-zinc-50"}`}><FolderOpen size={17}/>My Documents</a>
           <button onClick={()=>router.push("/shared")} className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-zinc-600 hover:bg-zinc-50"><Users size={17}/>Shared with Me</button>
         </nav>
         <button onClick={logout} className="mt-8 flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-zinc-600 hover:bg-zinc-50"><LogOut size={17}/>Sign out</button>
@@ -79,8 +87,10 @@ export default function DashboardClient({ owned, shared, loadError }: Props) {
           <h2 id="my-documents" className="mb-3 scroll-mt-6 text-sm font-bold text-zinc-700">My Documents</h2>
           {filteredOwned.length ? <div className="mb-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredOwned.map((doc)=><DocumentCard key={doc.id} doc={doc} owned onOpen={()=>router.push(`/documents/${doc.id}`)}/>)}</div> : <EmptyState title="No documents yet" description="Create a document or import a TXT or Markdown file." action={createDocument}/>}
 
-          <h2 className="mb-3 text-sm font-bold text-zinc-700">Shared with Me</h2>
-          {filteredShared.length ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredShared.map((doc)=><DocumentCard key={doc.id} doc={doc} permission={doc.share_permission} onOpen={()=>router.push(`/documents/${doc.id}`)}/>)}</div> : <EmptyState title="Nothing shared with you" description="Documents shared by teammates will appear here." compact/>}
+          {!showingOwned && <>
+            <h2 className="mb-3 text-sm font-bold text-zinc-700">Shared with Me</h2>
+            {filteredShared.length ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredShared.map((doc)=><DocumentCard key={doc.id} doc={doc} permission={doc.share_permission} onOpen={()=>router.push(`/documents/${doc.id}`)}/>)}</div> : <EmptyState title="Nothing shared with you" description="Documents shared by teammates will appear here." compact/>}
+          </>}
         </>}
       </section>
     </main>

@@ -52,6 +52,6 @@ Not recorded yet. A public video URL is required before final submission.
 
 ## Known limitations
 
-- Verify the latest Supabase migration and production Auth redirect allowlist before end-to-end sharing tests.
+- Applied `202612080003_shared_profile_visibility.sql` to production and verified shared-owner names and sharing flows with two accounts.
 - Google Drive folder, demo accounts, and walkthrough video are not yet provided.
 - DOCX, comments, version history, and real-time editing are not implemented.
